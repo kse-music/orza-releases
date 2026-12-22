@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://ops.hiboot.cn/zh/">
+  <a href="https://ops.hiboot.cn/">
     <img src="https://ops.hiboot.cn/assets/icon-192.png" width="80" height="80" alt="ServerDeck">
   </a>
 </p>
@@ -7,79 +7,82 @@
 <h1 align="center">ServerDeck</h1>
 
 <p align="center">
-  <strong>本地优先的服务器工作台</strong><br>
-  在同一个主机标签页里使用 SSH 终端、传输文件、排查服务和管理容器。
+  <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a>
+</p>
+
+<p align="center">
+  <strong>A local-first workspace for your servers</strong><br>
+  Open SSH terminals, transfer files, troubleshoot services and manage containers in one tab per host.
 </p>
 
 <p align="center">
   <a href="https://github.com/kse-music/serverdeck-releases/releases/latest">
-    <img src="https://img.shields.io/github/v/release/kse-music/serverdeck-releases?style=for-the-badge&amp;logo=github&amp;label=Windows%20x64&amp;labelColor=16293D&amp;color=087A79" alt="下载 ServerDeck 最新正式版 · Windows x64">
+    <img src="https://img.shields.io/github/v/release/kse-music/serverdeck-releases?style=for-the-badge&amp;logo=github&amp;label=Windows%20x64&amp;labelColor=16293D&amp;color=087A79" alt="Download the latest ServerDeck release for Windows x64">
   </a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/kse-music/serverdeck-releases/releases/latest"><strong>下载最新版</strong></a> ·
-  <a href="https://github.com/kse-music/serverdeck-releases/releases">历史版本</a> ·
-  <a href="https://ops.hiboot.cn/zh/">官网</a> ·
-  <a href="https://ops.hiboot.cn/docs/">使用文档</a> ·
-  <a href="https://ops.hiboot.cn/en/docs/">English Guide</a> ·
-  <a href="https://github.com/kse-music/serverdeck-releases/issues">问题反馈</a>
+  <a href="https://github.com/kse-music/serverdeck-releases/releases/latest"><strong>Download latest release</strong></a> ·
+  <a href="https://github.com/kse-music/serverdeck-releases/releases">All releases</a> ·
+  <a href="https://ops.hiboot.cn/">Website</a> ·
+  <a href="https://ops.hiboot.cn/en/docs/">User guide</a> ·
+  <a href="https://github.com/kse-music/serverdeck-releases/issues">Report an issue</a>
 </p>
 
-![ServerDeck 主机工作区，左侧按环境整理主机，右侧分屏查看 Compose 和 Nginx 配置](https://ops.hiboot.cn/assets/workspace/terminal.webp)
+![ServerDeck host list and split SSH terminal showing Compose and Nginx configuration files side by side](https://ops.hiboot.cn/assets/workspace/en/terminal.webp)
 
-## 下载与更新
+## Downloads and updates
 
-本仓库提供 ServerDeck 官方安装包和更新说明。请在[最新正式版](https://github.com/kse-music/serverdeck-releases/releases/latest)页面底部展开 **Assets**，选择适合你的 Windows x64 安装包。
+This repository hosts official ServerDeck installers and release notes. Open the [latest release](https://github.com/kse-music/serverdeck-releases/releases/latest), expand **Assets** and choose a Windows x64 installer.
 
-| 安装包 | 文件名后缀 | 适用场景 |
+| Installer | Filename ends in | When to use it |
 | --- | --- | --- |
-| **标准包** | `_x64-setup.exe` | 适合日常安装。若缺少 WebView2，安装器会联网下载。 |
-| 离线包 | `_x64-offline-setup.exe` | 内含 WebView2，可复制到离线电脑安装。仅部分版本提供。 |
+| **Standard** | `_x64-setup.exe` | Recommended for most users. Downloads WebView2 if needed. |
+| Offline | `_x64-offline-setup.exe` | Includes WebView2 for computers without internet access. Available with select releases. |
 
-`latest.json` 和 `.sig` 供更新程序使用。GitHub 自动生成的 **Source code** 压缩包只包含本仓库的文件，安装客户端时无需下载。
+You only need the installer. The updater uses `latest.json` and `.sig` files. GitHub’s **Source code** archives contain the files in this release repository.
 
-使用 Windows x64 安装版时，可在 **设置 → 关于 → 软件更新** 检查新版。手动升级前请保存工作并退出客户端，详见[安装与升级指南](https://ops.hiboot.cn/docs/installation.html)。
+To update an installed copy on Windows x64, go to **Settings → About → Software updates**. If you prefer to update manually, save your work and quit ServerDeck before running the new installer. See the [installation guide](https://ops.hiboot.cn/en/docs/installation.html).
 
-## 连接第一台主机
+## Connect to your first host
 
-ServerDeck 通过 SSH 和 SFTP 直接连接服务器，无需注册云账号，也无需在服务器上安装额外的 Agent。主机配置保存在本机，密码和私钥由操作系统凭据库管理。
+ServerDeck connects directly over SSH and SFTP. You can get started without a cloud account or a remote agent. Host settings stay on your computer, and your operating system’s credential store manages passwords and private keys.
 
-1. 在首页点击 **新建主机**，填写地址、端口和用户名，选择密码或私钥认证。
-2. 点击 **测试连接**。首次连接时，通过服务器控制台或管理员核对 SSH 主机指纹，确认一致后再信任。
-3. 测试通过后保存，双击主机打开工作区。可以在一个终端窗格里查看日志，在另一个窗格里验证服务响应。
+1. On **Home**, select **New host**. Enter the address, port and username, then choose password or public key authentication.
+2. Select **Test connection**. Before trusting the host for the first time, verify its SSH fingerprint through the server console or with a trusted administrator.
+3. Once the test succeeds, save the host and double-click it to open its workspace. Try following logs in one terminal pane while testing the service in another.
 
-## 主机工作区
+## Host workspace
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <strong><a href="https://ops.hiboot.cn/docs/files.html">SFTP 文件管理</a></strong>
-      <p>并排浏览本地和远程目录，后台传输文件，中断后可继续上传。</p>
-      <img src="https://ops.hiboot.cn/assets/workspace/files.webp" alt="SFTP 双栏视图，左侧是本地文件，右侧是远程目录">
+      <strong><a href="https://ops.hiboot.cn/en/docs/files.html">SFTP file manager</a></strong>
+      <p>Browse local and remote folders side by side, transfer files in the background and resume interrupted uploads.</p>
+      <img src="https://ops.hiboot.cn/assets/workspace/en/files.webp" alt="SFTP browser with local files on the left and a remote directory on the right">
     </td>
     <td width="50%" valign="top">
-      <strong>Linux 系统管理</strong>
-      <p>查看 CPU、内存和网卡趋势，按端口查找进程，排查服务异常。</p>
-      <img src="https://ops.hiboot.cn/assets/workspace/system.webp" alt="Linux 主机的资源用量、网卡速率和磁盘挂载点">
+      <strong>Linux system management</strong>
+      <p>Track CPU, memory and network usage. Find the process listening on a port when a service stops responding.</p>
+      <img src="https://ops.hiboot.cn/assets/workspace/en/system.webp" alt="Linux resource usage, network traffic and disk space by mount point">
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <strong><a href="https://ops.hiboot.cn/docs/docker.html">Docker 与 Compose</a></strong>
-      <p>启用并授权 Docker 插件后，查看容器日志、进入 Shell 或管理 Compose 项目。</p>
-      <img src="https://ops.hiboot.cn/assets/workspace/docker.webp" alt="Docker 容器列表、运行状态和端口映射">
+      <strong><a href="https://ops.hiboot.cn/en/docs/docker.html">Docker and Compose</a></strong>
+      <p>Enable the Docker plugin and grant it access to inspect container logs, open a shell and manage Compose projects.</p>
+      <img src="https://ops.hiboot.cn/assets/workspace/en/docker.webp" alt="Docker containers with their status and port mappings">
     </td>
     <td width="50%" valign="top">
-      <strong><a href="https://ops.hiboot.cn/docs/assistant.html">AI 运维助手</a></strong>
-      <p>绑定模型后，结合主机状态分析故障，预览操作计划，按所选审批模式执行并复查。</p>
-      <img src="https://ops.hiboot.cn/assets/workspace/assistant.webp" alt="AI 助手分析容器状态，底部可选择模型和审批模式">
+      <strong><a href="https://ops.hiboot.cn/en/docs/assistant.html">AI assistant</a></strong>
+      <p>Connect a model to investigate issues using host data. Review the plan, choose an approval mode and check the results.</p>
+      <img src="https://ops.hiboot.cn/assets/workspace/en/assistant.webp" alt="AI assistant reviewing container status with model and approval controls below the conversation">
     </td>
   </tr>
 </table>
 
-## 帮助与反馈
+## Help and feedback
 
-遇到问题可先查阅[常见问题与排障](https://ops.hiboot.cn/docs/troubleshooting.html)。如需[提交 Issue](https://github.com/kse-music/serverdeck-releases/issues)，请附上客户端版本、操作系统、复现步骤和实际结果。公开日志或截图前，请隐去主机地址、账号、密钥和其他敏感信息。
+Start with the [troubleshooting guide](https://ops.hiboot.cn/en/docs/troubleshooting.html). When [reporting an issue](https://github.com/kse-music/serverdeck-releases/issues), include your ServerDeck version, operating system, steps to reproduce and what happened. Remove host addresses, usernames, keys and other sensitive details from logs and screenshots before sharing them publicly.
 
-[首次连接教程](https://ops.hiboot.cn/docs/quickstart.html) · [插件开发者中心](https://ops.hiboot.cn/developers/) · [安全与隐私](https://ops.hiboot.cn/docs/security.html) · [版权与许可](https://ops.hiboot.cn/docs/license.html)
+[First connection tutorial](https://ops.hiboot.cn/en/docs/quickstart.html) · [Plugin developer center](https://ops.hiboot.cn/en/developers/) · [Security and privacy](https://ops.hiboot.cn/en/docs/security.html) · [Copyright and licensing](https://ops.hiboot.cn/en/docs/license.html)
